@@ -1,5 +1,3 @@
-## Getting Started
-
 Place your inputs exactly as the following:
 
 ```
