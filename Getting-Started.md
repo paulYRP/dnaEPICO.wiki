@@ -1,4 +1,4 @@
-### **Step 1 — Install Packages**
+### **Step 1: Install Packages**
 
 ```r
 # Install and load required packages
@@ -34,14 +34,14 @@ bioc <- c("minfi", "IlluminaHumanMethylationEPICv2anno.20a1.hg38",
 instalload(cran, bioc)
 ```
 
-### **Step 2 — Clone repository**
+### **Step 2: Clone repository**
 
 ```bash
 git clone https://github.com/n10962646/DNAm_ArrayWorkflow.git
 cd DNAm_ArrayWorkflow
 ```
 
-### **Step 3 — Data Structure**
+### **Step 3: Data Structure**
 
 Place your inputs exactly as the following:
 
@@ -70,7 +70,7 @@ DNAm_ArrayWorkflow/
 
 ⚠️ **After Step 3, you may proceed directly to Step 4, 5, or 6 depending on your output needs.**
 
-#### **Step 4 — Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
+#### **Step 4: Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
 
 ```bash
 make -j1 f3
@@ -84,7 +84,7 @@ Runs the first three stages and produces:
 * SVA report
 * Epigenetic clock–ready files
 
-#### **Step 5 — Cross-sectional GLM**
+#### **Step 5: Cross-sectional GLM**
 
 ```bash
 make -j1 f4
@@ -98,7 +98,7 @@ Generates `matrices + objects + annotatedGLM.csv`, adding gene/region context to
   | cgXXXXXXXX_TC21    |                        |                      |                     |                         |                          |                        |                          | cgXXXXXXXX_TC21    | chrX  | ######### | TSS1500;Exon1;5UTR;...                      | RBL2;RBL2;...              | Shore / OpenSea     | exon_1;TSS1500;...                    |
   ``` 
 
-#### **Step 6 — Longitudinal (LME)**
+#### **Step 6: Longitudinal (LME)**
 
 ```bash
 make -j1 f3lme
