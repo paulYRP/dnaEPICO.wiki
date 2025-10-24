@@ -1,3 +1,48 @@
+### **Step 1 — Install Packages**
+
+```r
+# Install and load required packages
+instalload <- function(cran, bioc) {
+  pkgs_cran <- cran[!(cran %in% installed.packages()[, "Package"])]
+  if (length(pkgs_cran) > 0) {
+    install.packages(pkgs_cran, dependencies = T)
+  }
+  
+  if (!requireNamespace("BiocManager", quietly = T)) 
+          install.packages("BiocManager")
+  pkgs_bioc <- bioc[!(bioc %in% installed.packages()[, "Package"])]
+  if (length(pkgs_bioc) > 0) {
+    BiocManager::install(pkgs_bioc, ask = F)
+  }
+  
+  pkgs <- c(cran, bioc)
+  invisible(lapply(pkgs, require, character.only = T))
+  
+  cat("Packages are installed and loaded successfully.\n")
+}
+
+# CRAN & Bioconductor packages
+cran <- c("rstudioapi", "memoise", "knitr", "RColorBrewer", "stringr", 
+          "gridExtra", "ggplot2", "dplyr", "glm2", "e1071", "Amelia",
+          "naniar", "misty", "mvnmle", "VIM", "miceRanger", "mice", "ggmice",
+          "missForest", "skimr", "lme4", "lmerTest", "tidyr", "pheatmap")
+
+bioc <- c("minfi", "IlluminaHumanMethylationEPICv2anno.20a1.hg38", 
+          "IlluminaHumanMethylationEPICv2manifest", "limma", "missMethyl", 
+          "Gviz", "DMRcate", "EnhancedVolcano", "ComplexHeatmap", "circlize")
+
+instalload(cran, bioc)
+```
+
+### **Step 2 — Clone repository**
+
+```bash
+git clone https://github.com/n10962646/DNAm_ArrayWorkflow.git
+cd DNAm_ArrayWorkflow
+```
+
+### **Step 3 — Data Structure**
+
 Place your inputs exactly as the following:
 
 ```
@@ -7,7 +52,7 @@ DNAm_ArrayWorkflow/
       ├─ idats/          # All raw .idat files (both *Red.idat and *Grn.idat)
       └─ pheno.csv       # Sample (phenotype) table
 ```
-### Minimal columns in **pheno.csv**
+**Minimal columns in **pheno.csv**
 
 * `SID` — unique ID per sample.
 * `Basename` — must match the IDAT mapping.
@@ -15,21 +60,17 @@ DNAm_ArrayWorkflow/
 * `Sentrix_Position` — array position (e.g., `R01C01`).
 * Basic covariates used in models: `Sex`, `Age`, `Timepoint`.
 
-### Raw methylation data (**IDATs**)
+**Raw methylation data (**IDATs**)
 
 * Idat files (e.g., `2034567890_R01C01_Red.idat` and `2034567890_R01C01_Grn.idat`) in `data/preprocessingMinfiEwasWater/idats/`.
 
+---
+
 ### Local Option
 
-**Step 1 — Clone repository**
+⚠️ **After Step 3, you may proceed directly to Step 4, 5, or 6 depending on your output needs.**
 
-```bash
-git clone https://github.com/n10962646/DNAm_ArrayWorkflow.git
-cd DNAm_ArrayWorkflow
-```
-⚠️ **After Step 1, you may proceed directly to Step 2, 3, or 4 depending on your output needs.**
-
-**Step 2 — Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
+**Step 4 — Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
 
 ```bash
 make -j1 f3
@@ -43,7 +84,7 @@ Runs the first three stages and produces:
 * SVA report
 * Epigenetic clock–ready files
 
-**Step 3 — Cross-sectional GLM**
+**Step 5 — Cross-sectional GLM**
 
 ```bash
 make -j1 f4
@@ -57,7 +98,7 @@ Generates `matrices + objects + annotatedGLM.csv`, adding gene/region context to
   | cgXXXXXXXX_TC21    |                        |                      |                     |                         |                          |                        |                          | cgXXXXXXXX_TC21    | chrX  | ######### | TSS1500;Exon1;5UTR;...                      | RBL2;RBL2;...              | Shore / OpenSea     | exon_1;TSS1500;...                    |
   ``` 
 
-**Step 4 — Longitudinal (LME)**
+**Step 6 — Longitudinal (LME)**
 
 ```bash
 make -j1 f3lme
@@ -74,3 +115,50 @@ Produces `matrices + objects + annotatedLME.csv` for longitudinal effects.
 📑 **Report generation**
 
 Running `make` will always produce an updated PDF report (`DNA.pdf`) that summarises all steps completed.
+
+---
+
+### Cluster / HPC Option
+
+This pipeline can be executed on a `High-Performance Computing (HPC) cluster` such as **Aqua (QUT)** using a PBS job.
+Below is an example configuration file `pipeline.pbs` that can be adapted to any project at QUT:
+
+```bash
+#!/bin/bash -l
+#PBS -N Example
+#PBS -q batch_name
+#PBS -l select=1:ncpus=64:mem=5000gb
+#PBS -l walltime=48:00:00
+#PBS -j oe
+
+module purge
+module load GCC/13.2.0
+module load R/4.4.1
+
+cd $PBS_O_WORKDIR
+make -j1
+```
+
+#### Description
+
+* `#PBS -N`: Job name displayed in the queue
+* `#PBS -q`: Queue or partition name 
+* `#PBS -l select`: Number of nodes, CPUs, and memory allocated
+* `#PBS -l walltime`: Maximum job runtime
+* `#PBS -j oe`: Joins standard output and error logs.
+* `module load`: Loads required modules for compilation and R execution.
+* `cd $PBS_O_WORKDIR`: Moves to the directory where the job was submitted.
+* `make -j1`: Executes the pipeline (2T: make -j1 f3, 5T for others).
+
+### Usage
+
+1. Submit your job to the cluster using:
+
+```bash
+qsub pipeline.pbs
+```
+2. Monitor job progress:
+
+```bash
+qstat -u $USER
+```
