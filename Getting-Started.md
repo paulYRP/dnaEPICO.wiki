@@ -29,7 +29,7 @@ cran <- c("rstudioapi", "memoise", "knitr", "RColorBrewer", "stringr",
 
 bioc <- c("minfi", "IlluminaHumanMethylationEPICv2anno.20a1.hg38", 
           "IlluminaHumanMethylationEPICv2manifest", "limma", "missMethyl", 
-          "Gviz", "DMRcate", "EnhancedVolcano", "ComplexHeatmap", "circlize")
+          "Gviz", "DMRcate", "ENmix", "wateRmelon", "FDb.InfiniumMethylation.hg19")
 
 instalload(cran, bioc)
 ```
