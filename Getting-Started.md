@@ -52,7 +52,7 @@ DNAm_ArrayWorkflow/
       ├─ idats/          # All raw .idat files (both *Red.idat and *Grn.idat)
       └─ pheno.csv       # Sample (phenotype) table
 ```
-**Minimal columns in **pheno.csv**
+**Minimal columns in `pheno.csv`**
 
 * `SID` — unique ID per sample.
 * `Basename` — must match the IDAT mapping.
@@ -60,7 +60,7 @@ DNAm_ArrayWorkflow/
 * `Sentrix_Position` — array position (e.g., `R01C01`).
 * Basic covariates used in models: `Sex`, `Age`, `Timepoint`.
 
-**Raw methylation data (**IDATs**)
+**Raw methylation data (`IDATs`)**
 
 * Idat files (e.g., `2034567890_R01C01_Red.idat` and `2034567890_R01C01_Grn.idat`) in `data/preprocessingMinfiEwasWater/idats/`.
 
@@ -139,7 +139,7 @@ cd $PBS_O_WORKDIR
 make -j1
 ```
 
-#### Description
+#### **Description**
 
 * `#PBS -N`: Job name displayed in the queue
 * `#PBS -q`: Queue or partition name 
@@ -150,7 +150,7 @@ make -j1
 * `cd $PBS_O_WORKDIR`: Moves to the directory where the job was submitted.
 * `make -j1`: Executes the pipeline (2T: make -j1 f3, 5T for others).
 
-### Usage
+#### **Usage**
 
 1. Submit your job to the cluster using:
 
