@@ -19,6 +19,8 @@ DNAm_ArrayWorkflow/
 
 * Idat files (e.g., `2034567890_R01C01_Red.idat` and `2034567890_R01C01_Grn.idat`) in `data/preprocessingMinfiEwasWater/idats/`.
 
+### Local Option
+
 **Step 1 — Clone repository**
 
 ```bash
