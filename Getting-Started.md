@@ -120,7 +120,7 @@ Running `make` will always produce an updated PDF report (`DNA.pdf`) that summar
 
 ### Cluster / HPC Option
 
-This pipeline can be executed on a `High-Performance Computing (HPC) cluster` such as **Aqua (QUT)** using a PBS job.
+This pipeline can be executed on a `High-Performance Computing (HPC)` such as **Aqua (QUT)** using a PBS job.
 Below is an example configuration file `pipeline.pbs` that can be adapted to any project at QUT:
 
 ```bash
