@@ -143,12 +143,12 @@ make -j1
 
 * `#PBS -N`: Job name displayed in the queue
 * `#PBS -q`: Queue or partition name 
-* `#PBS -l select`: Number of nodes, CPUs, and memory allocated
+* `#PBS -l select`: Number of nodes, CPUs, and memory allocated (2T: make -j1 f3, 5T for others)
 * `#PBS -l walltime`: Maximum job runtime
 * `#PBS -j oe`: Joins standard output and error logs.
 * `module load`: Loads required modules for compilation and R execution.
 * `cd $PBS_O_WORKDIR`: Moves to the directory where the job was submitted.
-* `make -j1`: Executes the pipeline (2T: make -j1 f3, 5T for others).
+* `make -j1`: Executes the pipeline (make -j1 f3, others).
 
 #### **Usage**
 
