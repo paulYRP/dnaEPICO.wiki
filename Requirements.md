@@ -38,6 +38,39 @@ The repository is organized to facilitate reproducible analysis, modular develop
 └── DNAm.Rmd                                # Summary report
 
 ```
+
+```bash
+DNAm_ArrayWorkflow/
+├── data/                                   # Processed data outputs (per model)
+│   ├── preprocessingMinfiEwasWater/
+│   │   ├── idats/                          # Folder containing raw IDAT files
+│   │   ├── pheno.csv                       # Phenotype file with sample metadata
+│   │   └── 12864_2024_10027_MOESM8_ESM.csv # Cross-reactivity comparison reference
+│   ├── model1/                # Outputs specific to the 'firefighter' model
+│   │   ├── preprocessingMinfiEwasWater/   # Preprocessed phenotype + QC from Minfi
+│   │   ├── svaEnmix/                      # Surrogate variable analysis (batch correction)
+│   │   ├── preprocessingPheno/            # Cleaned and merged phenotype files (T1, T2, T1T2)
+│   │   ├── methylationGLM_T1/             # CpG-level GLM results (single timepoint)
+│   │   ├── methylationGLMM_T1T2/          # Longitudinal LME results (T1 vs T2)
+│   │   └── ...                            # Additional subfolders by model
+│   ├── model2/
+│   └── model3/
+├── rData/                                  # Processed R objects (MSet, Beta, CN matrices, etc.)
+├── logs/                                   # Logging output from script runs
+├── figures/                                # QC plots and visualization output
+├── preliminaryResults/                     # Output tables and summary statistics
+├── reports/                                # Optional rendered reports (e.g., HTML, PDF)
+│
+├── preprocessingMinfiEwasWater.R           # Minfi-Ewastool-WateRmelon-based preprocessing pipeline
+├── preprocessingPheno.R                    # Phenotype merge and factor conversion
+├── svaEnmix.R                              # Surrogate Variable Analysis
+│
+├── methylationGLM_T1.R                     # GLM analysis per CpG at T1
+├── methylationGLMM_T1T2.R                  # GLMM longitudinal analysis (e.g., T1 vs T2)│
+├── Makefile                                # Rule-based automation for pipeline steps
+└── pipeline.pbs                            # PBS job script for Aqua HPC execution
+
+```
 --------------
 ## Running the Pipeline with Makefile and PBS
 
