@@ -73,7 +73,7 @@ DNAm_ArrayWorkflow/
 #### **Step 4: Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
 
 ```bash
-make -j1 f3
+make f3 MODEL=model1
 ```
 
 Runs the first three stages and produces:
@@ -87,7 +87,7 @@ Runs the first three stages and produces:
 #### **Step 5: Cross-sectional GLM**
 
 ```bash
-make -j1 f4
+make f4 MODEL=model1
 ```
 
 Generates `matrices + objects + annotatedGLM.csv`, adding gene/region context to significant CpGs (columns like `IlmnID`, `Name`, `chr`, `pos`, `UCSC_RefGene_Group`, etc.). 
@@ -101,7 +101,7 @@ Generates `matrices + objects + annotatedGLM.csv`, adding gene/region context to
 #### **Step 6: Longitudinal (LME)**
 
 ```bash
-make -j1 f3lme
+make f3lme MODEL=model1
 ```
 
 Produces `matrices + objects + annotatedLME.csv` for longitudinal effects.
@@ -136,7 +136,7 @@ module load GCC/13.2.0
 module load R/4.4.1
 
 cd $PBS_O_WORKDIR
-make -j1
+make all MODEL=model1
 ```
 
 #### **Description**
@@ -148,7 +148,7 @@ make -j1
 * `#PBS -j oe`: Joins standard output and error logs
 * `module load`: Loads required modules for compilation and R execution
 * `cd $PBS_O_WORKDIR`: Moves to the directory where the job was submitted
-* `make -j1`: Executes the pipeline (make -j1 f3, others).
+* `make all MODEL=model1`: Executes all steps in the pipeline (make f3 MODEL=model1, others).
 
 #### **Usage**
 
