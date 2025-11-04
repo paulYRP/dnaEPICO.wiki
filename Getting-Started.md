@@ -66,9 +66,11 @@ DNAm_ArrayWorkflow/
 
 ---
 
+**After Step 3, you need to adjust all the arguments inside of the [**Makefile**](https://github.com/paulYRP/dnam-array-pipeline/blob/main/Makefile) based on your file, variable and phenotype names. 
+
 ### Local Option
 
-⚠️ **After Step 3, you may proceed directly to Step 4, 5, or 6 depending on your output needs.**
+⚠️ **After making the changes in the `Makefile`, you may proceed directly to Step 4, 5, or 6 depending on your output needs.**
 
 #### **Step 4: Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
 
