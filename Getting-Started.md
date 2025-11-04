@@ -34,7 +34,7 @@ instalload <- function(cran, bioc, github = NULL) {
 }
 
 # CRAN & Bioconductor packages
-cran <- c("rstudioapi", "memoise", "knitr", "RColorBrewer", "stringr", 
+cran <- c("rstudioapi", "memoise", "knitr", "RColorBrewer", "stringr", "rmarkdown",
           "gridExtra", "ggplot2", "dplyr", "glm2", "e1071", "Amelia",
           "naniar", "misty", "mvnmle", "VIM", "miceRanger", "mice", "ggmice",
           "missForest", "skimr", "lme4", "lmerTest", "tidyr", "pheatmap")
