@@ -37,7 +37,7 @@ instalload(cran, bioc)
 ### **Step 2: Clone repository**
 
 ```bash
-git clone https://github.com/n10962646/DNAm_ArrayWorkflow.git
+https://github.com/paulYRP/dnam-array-pipeline.git
 cd DNAm_ArrayWorkflow
 ```
 
