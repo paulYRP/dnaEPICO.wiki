@@ -2,7 +2,7 @@
 
 ```r
 # Install and load required packages
-instalload <- function(cran, bioc) {
+instalload <- function(cran, bioc, github = NULL) {
   pkgs_cran <- cran[!(cran %in% installed.packages()[, "Package"])]
   if (length(pkgs_cran) > 0) {
     install.packages(pkgs_cran, dependencies = T)
@@ -14,11 +14,23 @@ instalload <- function(cran, bioc) {
   if (length(pkgs_bioc) > 0) {
     BiocManager::install(pkgs_bioc, ask = F)
   }
-  
-  pkgs <- c(cran, bioc)
+
+  if (!is.null(github)) {
+    if (!requireNamespace("devtools", quietly = T))
+      install.packages("devtools")
+    
+    for (repo in github) {
+      pkg_name <- basename(repo)
+      if (!pkg_name %in% installed.packages()[, "Package"]) {
+        devtools::install_github(repo, quiet = T)
+      }
+    }
+
+  pkgs <- c(cran, bioc, if (!is.null(github)) basename(github))
   invisible(lapply(pkgs, require, character.only = T))
   
   cat("Packages are installed and loaded successfully.\n")
+  }
 }
 
 # CRAN & Bioconductor packages
@@ -31,7 +43,9 @@ bioc <- c("minfi", "IlluminaHumanMethylationEPICv2anno.20a1.hg38",
           "IlluminaHumanMethylationEPICv2manifest", "limma", "missMethyl", 
           "Gviz", "DMRcate", "ENmix", "wateRmelon", "FDb.InfiniumMethylation.hg19")
 
-instalload(cran, bioc)
+github <- c("hhhh5/ewastools")
+
+instalload(cran, bioc, github)
 ```
 
 ### **Step 2: Clone repository**
