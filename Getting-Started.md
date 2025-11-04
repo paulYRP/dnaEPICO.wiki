@@ -66,7 +66,7 @@ DNAm_ArrayWorkflow/
 
 ---
 
-**After Step 3**, you need to adjust all the arguments inside of the [**Makefile**](https://github.com/paulYRP/dnam-array-pipeline/blob/main/Makefile) based on your *file*, *variable* and *phenotype* *names*. 
+**After Step 3**, you need to adjust all the arguments inside of the [**Makefile**](https://github.com/paulYRP/dnam-array-pipeline/blob/main/Makefile) based on your *file*, *variable* and *phenotype* *names*. You can also adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*).
 
 ### Local Option
 
