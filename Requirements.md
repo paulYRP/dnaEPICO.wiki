@@ -55,9 +55,9 @@ This project supports automated execution of all major steps using a Makefile. F
 Use GNU Make to control execution of individual scripts or entire workflows.
 
 ```bash
-make all
-make status
-make clean
+make all MODEL=model1
+make status MODEL=model1
+make clean MODEL=model1
 ```
 
 **Submit via PBS (on Aqua HPC)**: 
