@@ -51,8 +51,8 @@ instalload(cran, bioc, github)
 ### **Step 2: Clone repository**
 
 ```bash
-https://github.com/paulYRP/dnam-array-pipeline.git
-cd DNAm_ArrayWorkflow
+git clone https://github.com/paulYRP/dnapipeR.git 
+cd dnapipeR
 ```
 
 ### **Step 3: Data Structure**
