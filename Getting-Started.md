@@ -89,7 +89,7 @@ Example/
 ### **Step 4: Makefile Update**
 
 - You need to create your own Makefile or download and adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile) based on your **file, variable and phenotype names**. 
-- Adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*) is optional as they are already allign with the literature.
+- It is optional to adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*) as they are already allign with the literature.
 - You can see the full command-line arguments in the R files with the following:
 
 ```r
