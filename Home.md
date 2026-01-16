@@ -1,1 +1,1 @@
-Welcome to the DNAm_ArrayWorkflow wiki!
+Welcome to the dnapipeR!
