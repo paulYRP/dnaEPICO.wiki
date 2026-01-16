@@ -1,7 +1,7 @@
 --------------
 ## Hardware Requirements
 
-- HPC or workstation with sufficient RAM for large array datasets (≥ 1TB recommended for the option make -j1 f3). You will need > 2TB to run GLM and LME steps in a local computer. 
+- HPC or workstation with sufficient RAM for large array datasets (≥ 1TB recommended for the option `make f3 MODEL=MNAME`). You will need > 2TB to run GLM and LME steps.
 - For visualization, interactive usage of RStudio (desktop/server) is recommended.
 
 ## Software Requirements
@@ -12,7 +12,8 @@
 
 --------------
 ## Project Structure
-The repository is organized to facilitate reproducible analysis, modular development, and HPC compatibility. Below is an overview of the directory layout and the role of each file and folder.
+- The repository is organized to facilitate reproducible analysis, modular development, and HPC compatibility. 
+- Below is an overview of the directory layout and the role of each file and folder:
 
 ```bash
 DNAm_ArrayWorkflow/
@@ -33,26 +34,15 @@ DNAm_ArrayWorkflow/
 ├── rData/                                  # Processed R objects (MSet, Beta, CN matrices, etc.)
 ├── logs/                                   # Logging output from script runs
 ├── figures/                                # QC plots and visualization output
-├── preliminaryResults/                     # Output tables and summary statistics
+├── results/                     # Output tables and summary statistics
 ├── reports/                                # Optional rendered reports (e.g., HTML, PDF)
-│
-├── preprocessingMinfiEwasWater.R           # Minfi-Ewastool-WateRmelon-based preprocessing pipeline
-├── preprocessingPheno.R                    # Phenotype merge and factor conversion
-├── svaEnmix.R                              # Surrogate Variable Analysis
-│
-├── methylationGLM_T1.R                     # GLM analysis per CpG at T1
-├── methylationGLMM_T1T2.R                  # GLMM longitudinal analysis (e.g., T1 vs T2)│
-├── Makefile                                # Rule-based automation for pipeline steps
-└── pipeline.pbs                            # PBS job script for Aqua HPC execution
 
 ```
 --------------
 ## Running the Pipeline with Makefile and PBS
 
-This project supports automated execution of all major steps using a Makefile. For high-performance computing (HPC) environments (QUT's Aqua cluster), the pipeline is compatible with PBS Pro job submission.
-
-**Run Locally via Makefile**:
-Use GNU Make to control execution of individual scripts or entire workflows.
+- This package supports automated execution of all major steps using a [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile). 
+- For high-performance computing (HPC) environments (QUT's Aqua cluster), the pipeline is compatible with PBS Pro job submission.
 
 ```bash
 make all MODEL=model1
