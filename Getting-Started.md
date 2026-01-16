@@ -84,16 +84,24 @@ Example/
 * Idat files (e.g., `2034567890_R01C01_Red.idat` and `2034567890_R01C01_Grn.idat`) in `data/preprocessingMinfiEwasWater/idats/`.
 
 ---
+### **Step 4: Makefile Update**
 
-**After Step 3**, you need to adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile) based on your *file*, *variable* and *phenotype* *names*. You can also adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*). You can see the full command-line arguments in the R files (e.g., [preprocessingMinfiEwasWater.R](https://github.com/paulYRP/dnam-array-pipeline/blob/main/preprocessingMinfiEwasWater.R)).
+- You need to adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile) based on your **file, variable and phenotype names**. 
+- Adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*) is optional as they are already allign with the literature.
+- You can see the full command-line arguments in the R files with the following:
 
+```r
+library(dnapipeR)
+ls("package:dnapipeR")
+?dnamReport # Example
+
+```
 ---
+### **Step 5: Run Makefile**
 
-### Local Option
+⚠️ **After making the changes in the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile), you can choose among the following steps depending on your output needs.**
 
-⚠️ **After making the changes in the `Makefile`, you may proceed directly to Step 4, 5, or 6 depending on your output needs.**
-
-#### **Step 4: Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
+#### **Step 6: Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
 
 ```bash
 make f3 MODEL=model1
@@ -107,7 +115,7 @@ Runs the first three stages and produces:
 * SVA report
 * Epigenetic clock–ready files
 
-#### **Step 5: Cross-sectional GLM**
+#### **Step 5: Include  [Generalized Linear Model](https://cran.r-project.org/web/packages/glm2/glm2.pdf)**
 
 ```bash
 make f4 MODEL=model1
@@ -121,7 +129,7 @@ Generates `matrices + objects + annotatedGLM.csv`, adding gene/region context to
   | cgXXXXXXXX_TC21    |                        |                      |                     |                         |                          |                        |                          | cgXXXXXXXX_TC21    | chrX  | ######### | TSS1500;Exon1;5UTR;...                      | RBL2;RBL2;...              | Shore / OpenSea     | exon_1;TSS1500;...                    |
   ``` 
 
-#### **Step 6: Longitudinal (LME)**
+#### **Step 6: Include [Linear Mixed-Effects Model](https://cran.r-project.org/web/packages/lme4/lme4.pdf)**
 
 ```bash
 make f3lme MODEL=model1
@@ -140,7 +148,6 @@ Produces `matrices + objects + annotatedLME.csv` for longitudinal effects.
 Running `make` will always produce an updated PDF report (`DNA.pdf`) that summarises all steps completed.
 
 ---
-
 ### Cluster / HPC Option
 
 This pipeline can be executed on a `High-Performance Computing (HPC)` such as **Aqua (QUT)** using a PBS job.
