@@ -48,13 +48,12 @@ github <- c("hhhh5/ewastools")
 instalload(cran, bioc, github)
 ```
 
-### **Step 2: Clone repository**
+### **Step 2: Install dnapipeR**
 
 ```bash
-git clone https://github.com/paulYRP/dnapipeR.git 
-cd dnapipeR
-```
+devtools::install_github("paulYRP/dnapipeR"
 
+```
 ### **Step 3: Data Structure**
 
 Place your inputs exactly as the following:
@@ -64,7 +63,7 @@ DNAm_ArrayWorkflow/
 └─ data/
    └─ preprocessingMinfiEwasWater/
       ├─ idats/          # All raw .idat files (both *Red.idat and *Grn.idat)
-      └─ pheno.csv       # Sample (phenotype) table
+      └─ pheno.csv       # Sample table (phenotype)
 ```
 **Minimal columns in `pheno.csv`**
 
@@ -72,6 +71,7 @@ DNAm_ArrayWorkflow/
 * `Basename` — must match the IDAT mapping.
 * `Sentrix_ID` — slide ID (e.g., `2034567890`).
 * `Sentrix_Position` — array position (e.g., `R01C01`).
+* `Timepoint` — single or multiple timepoints (1, 2, 3)
 * Basic covariates used in models: `Sex`, `Age`, `Timepoint`.
 
 **Raw methylation data (`IDATs`)**
@@ -80,7 +80,7 @@ DNAm_ArrayWorkflow/
 
 ---
 
-**After Step 3**, you need to adjust all the arguments inside of the [**Makefile**](https://github.com/paulYRP/dnam-array-pipeline/blob/main/Makefile) based on your *file*, *variable* and *phenotype* *names*. You can also adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*). You can see the full command-line arguments in the R files (e.g., [preprocessingMinfiEwasWater.R](https://github.com/paulYRP/dnam-array-pipeline/blob/main/preprocessingMinfiEwasWater.R)).
+**After Step 3**, you need to adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile) based on your *file*, *variable* and *phenotype* *names*. You can also adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*). You can see the full command-line arguments in the R files (e.g., [preprocessingMinfiEwasWater.R](https://github.com/paulYRP/dnam-array-pipeline/blob/main/preprocessingMinfiEwasWater.R)).
 
 ---
 
