@@ -65,9 +65,12 @@ Example/
 │   │   ├── idats/                          # Folder containing raw IDAT files
 │   │   ├── pheno.csv                       # Phenotype file with sample metadata
 │   │   └── 12864_2024_10027_MOESM8_ESM.csv # Cross-reactivity comparison reference
-│   ├── [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile)                            # Arguments 
+│   ├── Makefile                            # Arguments 
 
 ```
+
+🔗 [**Makefile**](https://github.com/paulYRP/dnapipeR/blob/main/Makefile)
+
 **Minimal columns in `pheno.csv`**
 
 * `SID` — unique ID per sample.
