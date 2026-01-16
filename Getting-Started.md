@@ -83,7 +83,6 @@ Example/
 
 * Idat files (e.g., `2034567890_R01C01_Red.idat` and `2034567890_R01C01_Grn.idat`) in `data/preprocessingMinfiEwasWater/idats/`.
 
----
 ### **Step 4: Makefile Update**
 
 - You need to adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile) based on your **file, variable and phenotype names**. 
@@ -96,7 +95,7 @@ ls("package:dnapipeR")
 ?dnamReport # Example
 
 ```
----
+
 ### **Step 5: Run Makefile**
 
 ⚠️ **After making the changes in the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile), you can choose among the following steps depending on your output needs.**
