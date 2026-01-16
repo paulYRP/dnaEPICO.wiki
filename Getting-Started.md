@@ -58,12 +58,15 @@ devtools::install_github("paulYRP/dnapipeR"
 
 Place your inputs exactly as the following:
 
-```
-DNAm_ArrayWorkflow/
-└─ data/
-   └─ preprocessingMinfiEwasWater/
-      ├─ idats/          # All raw .idat files (both *Red.idat and *Grn.idat)
-      └─ pheno.csv       # Sample table (phenotype)
+```bash
+Example/
+├── data/                                   # Processed data outputs (per model)
+│   ├── preprocessingMinfiEwasWater/
+│   │   ├── idats/                          # Folder containing raw IDAT files
+│   │   ├── pheno.csv                       # Phenotype file with sample metadata
+│   │   └── 12864_2024_10027_MOESM8_ESM.csv # Cross-reactivity comparison reference
+│   ├── Makefile                            # Arguments 
+
 ```
 **Minimal columns in `pheno.csv`**
 
@@ -73,6 +76,8 @@ DNAm_ArrayWorkflow/
 * `Sentrix_Position` — array position (e.g., `R01C01`).
 * `Timepoint` — single or multiple timepoints (1, 2, 3)
 * Basic covariates used in models: `Sex`, `Age`, `Timepoint`.
+
+**You can download the list of off-target cross-hybridisation sites for EPICv2 probes from [`12864_2024_10027_MOESM8_ESM.csv`](https://springernature.figshare.com/articles/dataset/Additional_file_8_of_Characterisation_and_reproducibility_of_the_HumanMethylationEPIC_v2_0_BeadChip_for_DNA_methylation_profiling/26689706?file=48531323)**.
 
 **Raw methylation data (`IDATs`)**
 
