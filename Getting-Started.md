@@ -69,8 +69,6 @@ Example/
 
 ```
 
-🔗 [**Makefile**](https://github.com/paulYRP/dnapipeR/blob/main/Makefile)
-
 **Minimal columns in `pheno.csv`**
 
 * `SID` — unique ID per sample.
