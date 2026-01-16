@@ -16,7 +16,7 @@
 - Below is an overview of the directory layout and the role of each file and folder:
 
 ```bash
-DNAm_ArrayWorkflow/
+Example/
 ├── data/                                   # Processed data outputs (per model)
 │   ├── preprocessingMinfiEwasWater/
 │   │   ├── idats/                          # Folder containing raw IDAT files
