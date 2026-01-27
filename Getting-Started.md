@@ -48,10 +48,10 @@ github <- c("hhhh5/ewastools")
 instalload(cran, bioc, github)
 ```
 
-### **Step 2: Install dnapipeR**
+### **Step 2: Install dnaEPICO**
 
 ```bash
-devtools::install_github("paulYRP/dnapipeR"
+devtools::install_github("paulYRP/dnaEPICO"
 
 ```
 ### **Step 3: Data Structure**
@@ -91,8 +91,8 @@ Example/
 - You can see the full command-line arguments in the R files with the following:
 
 ```r
-library(dnapipeR)
-ls("package:dnapipeR")
+library(dnaEPICO)
+ls("package:dnaEPICO")
 ?dnamReport # Example
 
 ```
