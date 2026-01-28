@@ -51,7 +51,7 @@ instalload(cran, bioc, github)
 ### **Step 2: Install dnaEPICO**
 
 ```bash
-devtools::install_github("paulYRP/dnaEPICO"
+devtools::install_github("paulYRP/dnaEPICO")
 
 ```
 ### **Step 3: Data Structure**
