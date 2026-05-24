@@ -86,8 +86,7 @@ Example/
 
 ### **Step 4: Makefile Update**
 
-- You need to create your own Makefile or download and adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile) based on your **file, variable and phenotype names**. 
-- It is optional to adjust the defult thresholds (e.g., `--pvalThreshold`, `--mafThreshold` in *Step 1*) as they are already allign with the literature.
+- You need to create your own Makefile or download it with `extractMake()`and adjust all the arguments inside of the [`Makefile`](https://github.com/paulYRP/dnaEPICO/blob/devel/inst/extdata/make/Makefile.model.pipeline) based on your **file, variable and phenotype names**. 
 - You can see the full command-line arguments in the R files with the following:
 
 ```r
@@ -99,7 +98,7 @@ ls("package:dnaEPICO")
 
 ### **Step 5: Run Makefile**
 
-⚠️ **After making the changes in the [`Makefile`](https://github.com/paulYRP/dnapipeR/blob/main/Makefile), you can choose among the following steps depending on your output needs.**
+⚠️ **After making the changes in the [`Makefile`](https://github.com/paulYRP/dnaEPICO/blob/devel/inst/extdata/make/Makefile.model.pipeline), you can choose among the following steps depending on your output needs.**
 
 #### **Step 6: Preprocess + QC (objects + beta/M + cells + SVA + clock files)**
 
@@ -145,7 +144,7 @@ Produces `matrices + objects + annotatedLME.csv` for longitudinal effects.
 
 📑 **Report generation**
 
-Running `make` will always produce an updated PDF report (`DNA.pdf`) that summarises all steps completed.
+Running `make` will always produce an updated dasboard report that summarises all steps completed.
 
 ---
 ### Cluster / HPC Option
