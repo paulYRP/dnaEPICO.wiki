@@ -1,7 +1,7 @@
 --------------
 ## Hardware Requirements
 
-- HPC or workstation with sufficient RAM for large array datasets (≥ 1TB recommended for the option `make f3 MODEL=MNAME`). You will need > 2TB to run GLM and LME steps.
+- HPC or workstation with sufficient RAM for large array datasets (≥ 100GB recommended for the option `make f3 MODEL=MNAME`). You will need >500GB to run GLM and LME steps.
 - For visualization, interactive usage of RStudio (desktop/server) is recommended.
 
 ## Software Requirements
