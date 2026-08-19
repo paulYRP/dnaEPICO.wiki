@@ -1,5 +1,3 @@
-# Getting started with dnaEPICO
-
 dnaEPICO provides a structured workflow for preprocessing Illumina DNA methylation arrays, fitting CpG-wise statistical models, and generating an interactive report. It supports EPICv2, EPIC, and 450K arrays.
 
 The workflow can be run locally or on a High-Performance Computing (HPC) system using GNU Make.
