@@ -99,12 +99,11 @@ The column names in `pheno.csv` must agree with the names configured in the `Mak
 
 A typical longitudinal phenotype file could contain:
 
-```text
-Sample_Name,Basename,Sentrix_ID,Sentrix_Position,Sex,Timepoint,Participant,TreatmentGroup,Age
-Sample01,2034567890_R01C01,2034567890,R01C01,F,1,P001,Control,35
-Sample02,2034567890_R02C01,2034567890,R02C01,F,2,P001,Control,35
-Sample03,2034567890_R03C01,2034567890,R03C01,M,1,P002,Treatment,42
-```
+| Sample_Name | Basename | Sentrix_ID | Sentrix_Position | Sex | Timepoint | Participant | TreatmentGroup | Age |
+|---|---|---|---|---|---:|---|---|---:|
+| Sample01 | 2034567890_R01C01 | 2034567890 | R01C01 | F | 1 | P001 | Control | 35 |
+| Sample02 | 2034567890_R02C01 | 2034567890 | R02C01 | F | 2 | P001 | Control | 35 |
+| Sample03 | 2034567890_R03C01 | 2034567890 | R03C01 | M | 1 | P002 | Treatment | 42 |
 
 The main columns are:
 
