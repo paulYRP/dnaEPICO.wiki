@@ -128,7 +128,7 @@ Each sample must have one red and one green IDAT file:
 
 ### Probe-exclusion file
 
-The EPICv2 off-target probe reference used in the example Makefile can be downloaded from the [[associated Figshare dataset](https://springernature.figshare.com/articles/dataset/Additional_file_8_of_Characterisation_and_reproducibility_of_the_HumanMethylationEPIC_v2_0_BeadChip_for_DNA_methylation_profiling/26689706?file=48531323)](https://springernature.figshare.com/articles/dataset/Additional_file_8_of_Characterisation_and_reproducibility_of_the_HumanMethylationEPIC_v2_0_BeadChip_for_DNA_methylation_profiling/26689706?file=48531323).
+The EPICv2 off-target probe reference used in the example Makefile can be downloaded from the [associated Figshare dataset](https://springernature.figshare.com/articles/dataset/Additional_file_8_of_Characterisation_and_reproducibility_of_the_HumanMethylationEPIC_v2_0_BeadChip_for_DNA_methylation_profiling/26689706?file=48531323).
 
 dnaEPICO can also use multiple probe-exclusion files or the expanded EPICv2 manifest options provided in the Makefile.
 
