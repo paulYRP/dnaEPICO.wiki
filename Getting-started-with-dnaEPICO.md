@@ -20,9 +20,9 @@ quarto --version
 git --version
 ```
 
-Quarto is required for generating the web report. Installation instructions are available from the [Quarto website](https://quarto.org/docs/get-started/)](https://quarto.org/docs/get-started/).
+Quarto is required for generating the web report. Installation instructions are available from the [Quarto website](https://quarto.org/docs/get-started/).
 
-R and Bioconductor packages should be managed with `BiocManager`, as recommended in the [Bioconductor installation guide](https://bioconductor.org/install/)](https://bioconductor.org/install/).
+R and Bioconductor packages should be managed with `BiocManager`, as recommended in the [Bioconductor installation guide](https://bioconductor.org/install/).
 
 ## Step 2: Install dnaEPICO
 
@@ -40,7 +40,7 @@ BiocManager::install("dnaEPICO")
 
 ### GitHub development version
 
-Install the current development version directly from the [dnaEPICO GitHub repository](https://github.com/paulYRP/dnaEPICO)(https://github.com/paulYRP/dnaEPICO):
+Install the current development version directly from the [dnaEPICO GitHub repository](https://github.com/paulYRP/dnaEPICO):
 
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE)) {
